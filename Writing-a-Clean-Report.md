@@ -28,7 +28,7 @@ Here are some general comments that will be useful for your reports.
 
 # Other Tips
 
-+ Use a special $\LaTeX$ environments (like `lstlisting` or `minted`) to display code,
++ Use a special $\LaTeX$ environment (like `lstlisting` or `minted`) to display code,
   and remove useless code comments that take extra space
 + Use `siunitx` package to write units or quantities (like dB, meters, etc.),
   it helps keeping things look the same across your report
