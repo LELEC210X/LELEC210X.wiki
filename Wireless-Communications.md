@@ -78,7 +78,7 @@ also make sure that its threshold is not too high.
 Alternatively, make sure that you are indeed sending packets, at the good carrier frequency!
 
 
-# All my packets are wrong
+## All my packets are wrong
 
 This could be related to multiple issues, and you are encouraged to add them here. Most probably:
 
