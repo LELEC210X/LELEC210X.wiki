@@ -1,0 +1,1 @@
+For everything related to the Virtual Machine or, more generally, the work environment (Ubuntu, WSL, and so on).
