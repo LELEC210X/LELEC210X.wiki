@@ -1,6 +1,6 @@
 For everything related to the Virtual Machine or, more generally, the work environment (Ubuntu, WSL, and so on).
 
-## Killing / ending a `screen` session
+# Killing / ending a `screen` session
 
 One will often need to monitor the output of its board using the `screen` command.
 However, this will prevent other processes from accessing the board (e.g., flashing the board with STM32CubeIDE).
