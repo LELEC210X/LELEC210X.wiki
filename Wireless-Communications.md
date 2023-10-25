@@ -114,3 +114,27 @@ Since the CFO can be estimated only in a certain range,
 it may happen that GNU Radio tells you that the CFO is -12000 Hz,
 but that actually it should be above +12000Hz. To fix this, you should
 take a closer look at how Moose's algorithm work.
+
+# GNU Radio -  No module named `fsk`
+
+If this issue occurs, you may need to specify the `PYTHONPATH` environment variable to point to the
+installation directory of your custom package.
+
+When compiling (`sudo make install`), the terminal prints lines with:
+
+```
+...
+-- Installing: /usr/local/lib/python3/dist-packages/fsk/...
+-- Up-to-date: /usr/local/lib/python3/dist-packages/fsk/...
+...
+```
+
+The `/usr/local/lib/python3/dist-packages/` must be added to your `PYTHONPATH` to fix the aforementioned issue:
+
+```
+echo 'export PYTHONPATH="/usr/local/lib/python3/dist-packages/:$PYTHONPATH"' >> ~/.bashrc
+```
+
+And do not forget to relaunch the terminal! You can use `exec bash` to this end.
+
+> **NOTE:** if this path is different, update it accordingly.
