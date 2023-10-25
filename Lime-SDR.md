@@ -1,5 +1,21 @@
 For everything related to the Lime SDR.
 
+# `libusb:error [op_open] libusb couldn't open USB device)` (when using WSL)
+
+If you are trying to launch a GNURadio application and the following error occurs, it might be because the udev service is not running.
+```
+libusb:error [op_open] libusb couldn't open USB device /dev/bus/usb/002/003: Permission denied.
+libusb:error [op_open] libusb requires write access to USB device nodes.
+```
+To resolve this and avoid making a one-time patch, we will update the ./etc/wsl.conf file to start the udev service at WSL startup. Go up to the root directory, and enter the `etc` directory. Then you will edit the wsl.conf as administrator with `sudo nano ./wsl.conf`. Here are the two lines you must add to the file:
+```
+[boot]
+command="service udev start"
+```
+You can then save and exit the editor by pressing Ctrl+X.
+Do not forget to restart WSL afterwards. In a command prompt on your Windows system, run `wsl --shutdown` then relaunch WSL.
+
+
 # `AttributeError: module 'limesdr_fpga' has no attribute 'source'`
 
 Please refer to page 6 of H3b, especially the part with `sudo ldconfig` command.
