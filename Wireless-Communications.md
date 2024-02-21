@@ -58,7 +58,6 @@ Looking at those samples, you can get an idea if your gain is too small
 if the signal is completely saturated and does not look like
 beautiful sine waves, as expected for an FSK modulation.
 
-
 # How to properly set the preamble detection threshold (in software)
 
 To set `detect_threshold`, do it accordingly with the chosen RX gain.
@@ -114,6 +113,59 @@ Since the CFO can be estimated only in a certain range,
 it may happen that GNU Radio tells you that the CFO is -12000 Hz,
 but that actually it should be above +12000Hz. To fix this, you should
 take a closer look at how Moose's algorithm work.
+
+## Packets are wrong on my computer, but valid on someone's computer
+
+If the same GNU Radio code works on some computer, but not on another computer,
+this is **most likely a performance issue**.
+
+First, check that your laptop is powered directly and is in performance mode. Usually,
+portable computers tend to reduce their clock frequency to save battery, which can reduce performances.
+
+Second, and maybe most importantly, you need to write **efficient code** for demodulation and synchronization.
+The best is to use NumPy arrays and NumPy functions only, and avoid Python loops as much as possible, as they will
+dramatically reduce performances.
+
+After comparing our code (not the best at all) with the code of students (working, but super slow), we measured
+the following timings:
+
+```
+"--- 20 packets received with 20 error(s) --- # <- Student code
+
+sto_estimation statistics: mean execution time of 0.00087s. (std: 0.0015s.)
+cfo_estimation statistics: mean execution time of 8.7e-05s. (std: 3.7e-05s.)
+demodulate statistics: mean execution time of 0.014s. (std: 0.012s.)
+
+"--- 19 packets received with 2 error(s) ---  # <- Our code
+
+sto_estimation statistics: mean execution time of 0.00052s. (std: 0.00079s.)
+cfo_estimation statistics: mean execution time of 0.00011s. (std: 4.7e-05s.)
+demodulate statistics: mean execution time of 0.001s. (std: 0.0012s.)
+```
+
+If your code is too slow, GNU Radio won't be able to keep up with the imposed data rate, and all packets
+will therefore fail.
+
+Here, by using NumPy functions as much as possible, we managed to have an execution time
+an order of magnitude smaller!
+
+To help you measure the execution time of your methods, please do the following in your code:
+
+```python
+from .utils import timeit
+```
+
+Then, add `@timeit` right before any function you would like to measure. E.g., in `gr-fsk/python/demodulate.py`:
+
+```python
+from .utils import timeit
+
+@timeit
+def demodulate(y, B, R, Fdev):
+    ...
+```
+
+Then, run your program as usual. The statistics will be printed at exit.
 
 # GNU Radio -  No module named `fsk`
 
