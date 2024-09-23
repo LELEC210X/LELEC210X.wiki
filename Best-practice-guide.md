@@ -20,7 +20,9 @@ reach, by order of importance, the following:
    Whether you find or not a solution to your issue, please create a **new issue**
    and document what you have done to solve your problem.
 3. Your teaching assistant (TA), as a last resort. The first thing the TA will do is Google your error,
-   so **please** any unnecessary loss of time by already performing a first Google research yourself.
+   so **please** avoid any unnecessary loss of time by already performing a first Google research yourself.
+   On the other hand, any TA will be happy to help you if you show them you already tried to solve the problem
+   by yourself!
 
 > [!NOTE]
 > We say *Google*, but we mean *Internet* broadly speaking, so feel free to use any web browser.
