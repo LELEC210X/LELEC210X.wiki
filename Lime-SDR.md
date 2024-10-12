@@ -30,3 +30,7 @@ Otherwise, try any of the followings:
 + restart GNU Radio.
 
 If none of the proposed solutions work, please call the assistant.
+
+# `device_handler::open_device(): No Lime devices found`
+
+If you ever encounter this error when trying to connect to the Lime SDR, please check out https://github.com/LELEC210X/LELEC210X/discussions/34.
