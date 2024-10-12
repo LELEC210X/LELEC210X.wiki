@@ -2,7 +2,7 @@ For everything related to the Lime SDR.
 
 # `libusb:error [op_open] libusb couldn't open USB device)` (when using WSL)
 
-If you are trying to launch a GNURadio application and the following error occurs, it might be because the udev service is not running.
+If you are trying to launch a GNU Radio application and the following error occurs, it might be because the udev service is not running.
 ```
 libusb:error [op_open] libusb couldn't open USB device /dev/bus/usb/002/003: Permission denied.
 libusb:error [op_open] libusb requires write access to USB device nodes.
